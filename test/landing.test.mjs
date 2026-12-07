@@ -350,3 +350,10 @@ test('the CEO desk section carries the six desk lines exactly, in English and in
 		for (const line of found.slice(2)) assert.equal(/\d/.test(line), false);
 	}
 });
+
+test('the rules say who is in the week\'s race, in English and in Spanish, with no digits', () => {
+	for (const [page, line] of [[guide, "To be in a week's race you have to be playing: make a trade that week, or still hold shares or an open put, call or futures position when it ends. Sitting on your starting cash doesn't count."], [guideSpanish, 'Para entrar en la carrera de la semana tienes que estar jugando: haz una operación esa semana, o ten todavía acciones o un put, un call o una posición de futuros abierta cuando termine. Quedarte quieto con la plata del arranque no cuenta.']]) {
+		assert.ok(page.includes(`<p style="margin: 0">${line}</p>`));
+		assert.equal(/\d/.test(line), false);
+	}
+});
